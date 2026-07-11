@@ -1,144 +1,144 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
 const navItems = [
-    { name: "Home", href: "#hero" },
-    { name: "About", href: "#about" },
-    { name: "Projects", href: "#projects" },
-    { name: "Skills", href: "#skills" },
-    { name: "Contact", href: "#contact" },
+  { name: "HOME", href: "/" },
+  { name: "PROJECTS", href: "/projects" },
+  { name: "STACK", href: "/stack" },
+  { name: "TIMELINE", href: "/timeline" },
 ];
 
 export function Navigation() {
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState("dark");
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+  useEffect(() => {
+    // Sync initial state from document.documentElement class
+    const isDark = document.documentElement.classList.contains("dark");
+    const initialTheme = isDark ? "dark" : "light";
+    const frame = requestAnimationFrame(() => {
+      setTheme(initialTheme);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
-    return (
-        <motion.header
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-                    ? "bg-gray-900/95 backdrop-blur-lg shadow-lg shadow-black/20"
-                    : "bg-transparent"
-                }`}
+  const toggleTheme = () => {
+    const newTheme = theme === "dark" ? "light" : "dark";
+    if (newTheme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    setTheme(newTheme);
+  };
+
+  return (
+    <header className="fixed top-0 w-full z-50 bg-void-black/80 backdrop-blur-md border-b border-circuit-grey">
+      <nav className="flex justify-between items-center h-16 px-gutter max-w-container-max mx-auto">
+        <Link 
+          href="/" 
+          className="font-headline-md text-headline-md font-bold text-logic-teal tracking-tighter hover:opacity-90 transition-opacity"
         >
-            <nav className="container mx-auto px-6 py-4">
-                <div className="flex items-center justify-between">
-                    {/* Logo */}
-                    <motion.div
-                        whileHover={{ scale: 1.05 }}
-                        className="relative"
-                    >
-                        <Link
-                            href="/"
-                            className="text-2xl font-bold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"
-                        >
-                            MA
-                        </Link>
-                        <div className="absolute -inset-2 bg-gradient-to-r from-indigo-500/20 to-pink-500/20 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </motion.div>
+          M_ALI.CORE
+        </Link>
+        
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-8 font-code-snippet text-code-snippet">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`${
+                  isActive
+                    ? "text-logic-teal border-b border-logic-teal pb-1"
+                    : "text-on-surface-variant hover:text-logic-teal transition-colors"
+                }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+        </div>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center gap-8">
-                        {navItems.map((item, index) => (
-                            <motion.a
-                                key={item.name}
-                                href={item.href}
-                                initial={{ opacity: 0, y: -20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.3, delay: index * 0.1 }}
-                                className="relative text-gray-300 hover:text-white transition-colors group"
-                            >
-                                {item.name}
-                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-400 to-pink-400 group-hover:w-full transition-all duration-300" />
-                            </motion.a>
-                        ))}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.3, delay: 0.5 }}
-                        >
-                            <Link
-                                href="/cv"
-                                className="px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-full font-medium hover:shadow-lg hover:shadow-indigo-500/30 transition-all hover:scale-105"
-                            >
-                                View CV
-                            </Link>
-                        </motion.div>
-                    </div>
+        {/* Desktop Theme Toggle & SSH Connect */}
+        <div className="hidden md:flex items-center gap-4">
+          <button
+            onClick={toggleTheme}
+            className="flex items-center justify-center p-2 border border-logic-teal/30 hover:border-logic-teal text-logic-teal transition-all active:scale-95"
+            title="Toggle theme"
+            aria-label="Toggle Theme"
+          >
+            <span className="material-symbols-outlined text-base">
+              {theme === "dark" ? "light_mode" : "dark_mode"}
+            </span>
+          </button>
+          <a
+            href="mailto:muhammadal@proton.me"
+            className="flex items-center gap-2 px-5 py-2 border border-logic-teal/30 hover:border-logic-teal text-logic-teal font-label-caps transition-all text-xs active:scale-95"
+          >
+            <span className="material-symbols-outlined text-sm">terminal</span>
+            SSH_INIT
+          </a>
+        </div>
 
-                    {/* Mobile Menu Button */}
-                    <button
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        className="md:hidden text-gray-300 hover:text-white p-2"
-                        aria-label="Toggle menu"
-                    >
-                        <svg
-                            className="w-6 h-6"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            {isMobileMenuOpen ? (
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M6 18L18 6M6 6l12 12"
-                                />
-                            ) : (
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M4 6h16M4 12h16M4 18h16"
-                                />
-                            )}
-                        </svg>
-                    </button>
-                </div>
+        {/* Mobile controls */}
+        <div className="flex items-center gap-4 md:hidden">
+          <button
+            onClick={toggleTheme}
+            className="flex items-center justify-center p-2 border border-logic-teal/30 text-logic-teal transition-all active:scale-95"
+            title="Toggle theme"
+            aria-label="Toggle Theme"
+          >
+            <span className="material-symbols-outlined text-base">
+              {theme === "dark" ? "light_mode" : "dark_mode"}
+            </span>
+          </button>
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="text-logic-teal hover:text-primary-fixed-dim transition-colors flex items-center justify-center"
+            aria-label="Toggle menu"
+          >
+            <span className="material-symbols-outlined text-2xl">
+              {isMobileMenuOpen ? "close" : "menu"}
+            </span>
+          </button>
+        </div>
+      </nav>
 
-                {/* Mobile Menu */}
-                {isMobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden mt-4 pb-4 border-t border-gray-700/50"
-                    >
-                        <div className="flex flex-col gap-4 pt-4">
-                            {navItems.map((item) => (
-                                <a
-                                    key={item.name}
-                                    href={item.href}
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    className="text-gray-300 hover:text-white transition-colors"
-                                >
-                                    {item.name}
-                                </a>
-                            ))}
-                            <Link
-                                href="/cv"
-                                className="w-full text-center px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-full font-medium"
-                            >
-                                View CV
-                            </Link>
-                        </div>
-                    </motion.div>
-                )}
-            </nav>
-        </motion.header>
-    );
+      {/* Mobile Dropdown */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-void-black border-b border-circuit-grey px-gutter py-4 flex flex-col gap-4 font-code-snippet text-code-snippet">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`py-2 ${
+                  isActive ? "text-logic-teal font-bold" : "text-on-surface-variant"
+                }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+          <a
+            href="mailto:muhammadal@proton.me"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="flex items-center justify-center gap-2 py-3 border border-logic-teal/30 text-logic-teal font-label-caps text-xs"
+          >
+            <span className="material-symbols-outlined text-sm">terminal</span>
+            SSH_INIT
+          </a>
+        </div>
+      )}
+    </header>
+  );
 }

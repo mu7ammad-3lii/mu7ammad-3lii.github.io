@@ -4,62 +4,85 @@
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 224 71.4% 4.1%;
+        --void-black: #faf7f2;
+        --on-surface: #2d2926;
+        --on-surface-variant: #6b5e54;
+        
+        --logic-teal: #c2652a; /* primary Sahara */
+        
+        --circuit-grey: #f2ede4;
+        --surface-container-lowest: #ffffff;
+        --surface-container-low: #f8f3eb;
+        --surface-container-high: #f0e9dd;
+        --surface-container-highest: #ebe4d8;
+        
+        --data-white: #1a1a1a;
+        --terminal-dim: #94a3b8;
+        --warning-amber: #d97706;
 
+        --font-heading: var(--font-manrope);
+        --font-body: var(--font-manrope);
+        --circuit-dots-color: #d9d2c5;
+
+        --background: 0 0% 98%;
+        --foreground: 224 71.4% 4.1%;
         --card: 0 0% 100%;
         --card-foreground: 224 71.4% 4.1%;
-
         --popover: 0 0% 100%;
         --popover-foreground: 224 71.4% 4.1%;
-
         --primary: 220.9 39.3% 11%;
         --primary-foreground: 210 20% 98%;
-
         --secondary: 220 14.3% 95.9%;
         --secondary-foreground: 220.9 39.3% 11%;
-
         --muted: 220 14.3% 95.9%;
         --muted-foreground: 220 8.9% 46.1%;
-
         --accent: 220 14.3% 95.9%;
         --accent-foreground: 220.9 39.3% 11%;
-
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 210 20% 98%;
-
         --border: 220 13% 91%;
         --input: 220 13% 91%;
         --ring: 224 71.4% 4.1%;
-
         --radius: 0.5rem;
     }
 
     .dark {
+        --void-black: #0A0A0A;
+        --on-surface: #e5e2e1;
+        --on-surface-variant: #bacac5;
+        
+        --logic-teal: #c2652a; /* primary Sahara orange */
+        
+        --circuit-grey: #1A1A1A;
+        --surface-container-lowest: #0e0e0e;
+        --surface-container-low: #1c1b1b;
+        --surface-container-high: #2a2a2a;
+        --surface-container-highest: #353534;
+        
+        --data-white: #F8FAFC;
+        --terminal-dim: #4B5563;
+        --warning-amber: #F59E0B;
+
+        --font-heading: var(--font-jetbrains-mono);
+        --font-body: var(--font-inter);
+        --circuit-dots-color: #1A1A1A;
+
         --background: 224 71.4% 4.1%;
         --foreground: 210 20% 98%;
-
         --card: 224 71.4% 4.1%;
         --card-foreground: 210 20% 98%;
-
         --popover: 224 71.4% 4.1%;
         --popover-foreground: 210 20% 98%;
-
         --primary: 210 20% 98%;
         --primary-foreground: 220.9 39.3% 11%;
-
         --secondary: 215 27.9% 16.9%;
         --secondary-foreground: 210 20% 98%;
-
         --muted: 215 27.9% 16.9%;
         --muted-foreground: 217.9 10.6% 64.9%;
-
         --accent: 215 27.9% 16.9%;
         --accent-foreground: 210 20% 98%;
-
         --destructive: 0 62.8% 30.6%;
         --destructive-foreground: 210 20% 98%;
-
         --border: 215 27.9% 16.9%;
         --input: 215 27.9% 16.9%;
         --ring: 216 12.2% 83.9%;
@@ -168,4 +191,69 @@ html {
 /* Canvas fix for Three.js */
 canvas {
     display: block;
+}
+
+/* Custom Stitch design classes */
+.circuit-dots {
+    background-image: radial-gradient(circle, var(--circuit-dots-color) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 10;
+    background: linear-gradient(0deg, rgba(194, 101, 42, 0) 0%, rgba(194, 101, 42, 0.05) 50%, rgba(194, 101, 42, 0) 100%);
+    opacity: 0.1;
+    position: fixed;
+    bottom: 100%;
+    pointer-events: none;
+    animation: scanline-anim 8s linear infinite;
+}
+
+.dark .scanline {
+    background: linear-gradient(0deg, rgba(194, 101, 42, 0) 0%, rgba(194, 101, 42, 0.05) 50%, rgba(194, 101, 42, 0) 100%);
+}
+
+@keyframes scanline-anim {
+    0% { bottom: 100%; }
+    100% { bottom: -100px; }
+}
+
+.terminal-pulse {
+    animation: pulse-border 4s infinite;
+}
+
+@keyframes pulse-border {
+    0%, 100% { border-color: rgba(var(--logic-teal), 0.2); }
+    50% { border-color: rgba(var(--logic-teal), 0.5); }
+}
+
+.cursor-blink::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+    color: var(--logic-teal);
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.glow-hover:hover {
+    box-shadow: inset 0 0 15px rgba(var(--logic-teal), 0.05), 0 0 10px rgba(var(--logic-teal), 0.1);
+    border-color: var(--logic-teal);
+}
+
+/* Override fonts dynamically based on theme */
+h1, h2, h3, h4, h5, h6, .font-headline-xl, .font-headline-lg, .font-headline-md, .font-label-caps {
+    font-family: var(--font-heading), monospace !important;
+}
+
+body, p, span, a, li, .font-body-md, .font-body-lg {
+    font-family: var(--font-body), sans-serif;
+}
+
+.font-code-snippet, code, pre, .font-code-snippet * {
+    font-family: var(--font-jetbrains-mono), monospace !important;
 }

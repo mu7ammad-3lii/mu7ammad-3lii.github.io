@@ -79,78 +79,41 @@ The static site will be exported to the `out` directory.
 portfolio-next/
 ├── src/
 │   ├── app/                    # Next.js App Router
-│   │   ├── layout.tsx         # Root layout with theme
-│   │   ├── page.tsx           # Home page
-│   │   └── globals.css        # Global styles
-│   ├── components/
-│   │   ├── layout/            # Header, Footer, ThemeToggle
-│   │   ├── sections/          # Hero, Experience, Projects, etc.
-│   │   ├── shared/            # TypeAnimation, AnimatedStats
-│   │   └── ui/                # shadcn/ui components
-│   ├── data/                  # All content data
-│   │   ├── experience.ts      # Work experience
-│   │   ├── projects.ts        # Project portfolio
-│   │   ├── skills.ts          # Technical skills
-│   │   └── contact.ts         # Contact information
+│   │   ├── cv/                 # Interactive Curriculum Vitae page
+│   │   ├── projects/           # Flagship systems page
+│   │   ├── stack/              # Interactive technology stack page
+│   │   ├── timeline/           # Career history timeline page
+│   │   ├── layout.tsx          # Root layout
+│   │   ├── page.tsx            # Dashboard home page
+│   │   └── globals.css         # Global styles
+│   ├── components/             # Reusable React components
+│   │   ├── home/               # Navigation, Footer, and dashboard components
+│   │   └── ui/                 # Interactive UI elements (buttons, badges, cards, command menu)
+│   ├── data/                   # Dynamic content data
+│   │   └── resume-data.tsx     # Unified data source for CV, projects, and skills
 │   └── lib/
-│       └── utils.ts           # Utility functions
-├── public/                    # Static assets
-├── .github/workflows/         # GitHub Actions
-│   └── deploy.yml            # Deployment workflow
-├── next.config.js            # Next.js configuration
-├── tailwind.config.ts        # Tailwind configuration
-└── package.json              # Dependencies
+│       └── utils.ts            # Utility functions
+├── public/                     # Static assets
+├── .github/workflows/          # CI/CD Workflows
+│   └── deploy.yml              # GitHub Pages deployment workflow
+├── next.config.js              # Next.js configuration
+├── tailwind.config.ts          # Tailwind configuration
+└── package.json                # Dependencies
 ```
 
 ## 🎨 Customization
 
 ### Update Your Information
 
-All content is managed through data files in `src/data/`:
+All information is managed through a single unified data file: `src/data/resume-data.tsx`. You can customize your bio, contact information, project details, work history, and education directly in this file:
 
-**Experience:**
 ```typescript
-// src/data/experience.ts
-export const experiences = [
-  {
-    title: "Your Title",
-    company: "Company Name",
-    period: "Jan 2023 - Present",
-    // ...
-  }
-];
-```
-
-**Projects:**
-```typescript
-// src/data/projects.ts
-export const projects = [
-  {
-    title: "Project Name",
-    description: "Description",
-    technologies: ["React", "Node.js"],
-    // ...
-  }
-];
-```
-
-**Skills:**
-```typescript
-// src/data/skills.ts
-export const skillCategories = [
-  {
-    title: "Frontend",
-    skills: ["React", "Next.js", ...]
-  }
-];
-```
-
-**Contact:**
-```typescript
-// src/data/contact.ts
-export const contactInfo = {
-  email: "your@email.com",
-  location: "Your City, Country",
+// src/data/resume-data.tsx
+export const RESUME_DATA = {
+  name: "Muhammad Ali",
+  initials: "MA",
+  location: "Cairo, Egypt",
+  about: "Systems & AI Engineer specializing in high-concurrency backends...",
   // ...
 };
 ```
@@ -161,8 +124,9 @@ Edit `tailwind.config.ts` and `src/app/globals.css` to customize colors:
 
 ```css
 :root {
-  --primary: 142 76% 36%;  /* Green accent */
-  --background: 0 0% 100%;
+  --void-black: #faf7f2;
+  --on-surface: #2d2926;
+  --logic-teal: #c2652a; /* Sahara orange primary */
   /* ... */
 }
 ```
