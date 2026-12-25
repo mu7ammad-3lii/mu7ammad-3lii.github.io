@@ -1,35 +1,19 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# local resume source (source of truth, intentionally not committed)
+master_resume.yaml
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
+# dependencies (the site itself has none; kept for tooling convenience)
+node_modules/
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# production build output
+dist/
+out/
+.next/
+build/
 
 # local env files
 .env*.local
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
